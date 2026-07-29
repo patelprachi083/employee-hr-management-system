@@ -1,0 +1,364 @@
+{% extends "base.html" %}
+
+{% block title %}
+Employees
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">
+        Employee Management
+    </h2>
+
+    <form method="get" class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search Employee"
+                value="{{ request.GET.search }}"
+            >
+        </div>
+
+        <div class="col-md-2">
+
+            <select
+                name="department"
+                class="form-select"
+            >
+
+                <option value="">
+                    Department
+                </option>
+
+                {% for department in departments %}
+
+                <option
+                    value="{{ department.id }}"
+                    {% if request.GET.department == department.id|stringformat:"s" %}
+                    selected
+                    {% endif %}
+                >
+
+                    {{ department.name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <select
+                name="status"
+                class="form-select"
+            >
+
+                <option value="">
+                    Status
+                </option>
+
+                <option
+                    value="true"
+                    {% if request.GET.status == "true" %}
+                    selected
+                    {% endif %}
+                >
+                    Active
+                </option>
+
+                <option
+                    value="false"
+                    {% if request.GET.status == "false" %}
+                    selected
+                    {% endif %}
+                >
+                    Inactive
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <input
+                type="number"
+                name="min_salary"
+                class="form-control"
+                placeholder="Min Salary"
+                value="{{ request.GET.min_salary }}"
+            >
+
+        </div>
+
+        <div class="col-md-2">
+
+            <input
+                type="number"
+                name="max_salary"
+                class="form-control"
+                placeholder="Max Salary"
+                value="{{ request.GET.max_salary }}"
+            >
+
+        </div>
+
+        <div class="col-md-2">
+
+            <select
+                name="sort"
+                class="form-select"
+            >
+
+                <option value="">
+                    Sort
+                </option>
+
+                <option value="first_name">
+                    Name ↑
+                </option>
+
+                <option value="-first_name">
+                    Name ↓
+                </option>
+
+                <option value="salary">
+                    Salary ↑
+                </option>
+
+                <option value="-salary">
+                    Salary ↓
+                </option>
+
+                <option value="joining_date">
+                    Joining ↑
+                </option>
+
+                <option value="-joining_date">
+                    Joining ↓
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-12">
+
+            <button
+                class="btn btn-primary"
+                type="submit"
+            >
+
+                Search
+
+            </button>
+
+            <a
+                href="{% url 'employee-list' %}"
+                class="btn btn-secondary"
+            >
+
+                Reset
+
+            </a>
+
+        </div>
+
+    </form>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+        <tr>
+
+            <th>Photo</th>
+
+            <th>Name</th>
+
+            <th>Email</th>
+
+            <th>Department</th>
+
+            <th>Salary</th>
+
+            <th>Status</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for employee in employees %}
+
+        <tr>
+
+            <td>
+
+                {% if employee.photo %}
+
+                <img
+                    src="{{ employee.photo.url }}"
+                    width="60"
+                    height="60"
+                    class="rounded-circle"
+                    style="object-fit:cover;"
+                >
+
+                {% else %}
+
+                No Photo
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {{ employee.first_name }}
+                {{ employee.last_name }}
+
+            </td>
+
+            <td>
+
+                {{ employee.email }}
+
+            </td>
+
+            <td>
+
+                {{ employee.department.name }}
+
+            </td>
+
+            <td>
+
+                ₹ {{ employee.salary }}
+
+            </td>
+
+            <td>
+
+                {% if employee.is_active %}
+
+                <span class="badge bg-success">
+
+                    Active
+
+                </span>
+
+                {% else %}
+
+                <span class="badge bg-danger">
+
+                    Inactive
+
+                </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="6" class="text-center">
+
+                No Employees Found
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <nav>
+
+        <ul class="pagination">
+
+            {% if page_obj.has_previous %}
+
+            <li class="page-item">
+
+                <a class="page-link"
+                   href="?page=1&search={{ request.GET.search }}&department={{ request.GET.department }}&status={{ request.GET.status }}&min_salary={{ request.GET.min_salary }}&max_salary={{ request.GET.max_salary }}&sort={{ request.GET.sort }}">
+
+                    First
+
+                </a>
+
+            </li>
+
+            <li class="page-item">
+
+                <a class="page-link"
+                   href="?page={{ page_obj.previous_page_number }}&search={{ request.GET.search }}&department={{ request.GET.department }}&status={{ request.GET.status }}&min_salary={{ request.GET.min_salary }}&max_salary={{ request.GET.max_salary }}&sort={{ request.GET.sort }}">
+
+                    Previous
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+            <li class="page-item active">
+
+                <span class="page-link">
+
+                    {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+
+                </span>
+
+            </li>
+
+            {% if page_obj.has_next %}
+
+            <li class="page-item">
+
+                <a class="page-link"
+                   href="?page={{ page_obj.next_page_number }}&search={{ request.GET.search }}&department={{ request.GET.department }}&status={{ request.GET.status }}&min_salary={{ request.GET.min_salary }}&max_salary={{ request.GET.max_salary }}&sort={{ request.GET.sort }}">
+
+                    Next
+
+                </a>
+
+            </li>
+
+            <li class="page-item">
+
+                <a class="page-link"
+                   href="?page={{ page_obj.paginator.num_pages }}&search={{ request.GET.search }}&department={{ request.GET.department }}&status={{ request.GET.status }}&min_salary={{ request.GET.min_salary }}&max_salary={{ request.GET.max_salary }}&sort={{ request.GET.sort }}">
+
+                    Last
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+</div>
+
+{% endblock %}

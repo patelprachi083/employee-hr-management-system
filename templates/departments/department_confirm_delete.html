@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>
+
+Delete Department?
+
+</h3>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button class="btn btn-danger">
+
+        Delete
+
+    </button>
+
+    <a href="{% url 'department_list' %}"
+
+       class="btn btn-secondary">
+
+        Cancel
+
+    </a>
+
+</form>
+
+{% endblock %}

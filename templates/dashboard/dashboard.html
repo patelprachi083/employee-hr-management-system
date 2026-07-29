@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+
+        <div class="card text-bg-primary mb-3">
+
+            <div class="card-body">
+
+                <h5>Total Employees</h5>
+
+                <h2>{{ total_employees }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card text-bg-success mb-3">
+
+            <div class="card-body">
+
+                <h5>Departments</h5>
+
+                <h2>{{ total_departments }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card text-bg-warning mb-3">
+
+            <div class="card-body">
+
+                <h5>Present Today</h5>
+
+                <h2>{{ present_today }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card text-bg-danger mb-3">
+
+            <div class="card-body">
+
+                <h5>On Leave</h5>
+
+                <h2>{{ leave_today }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-6">
+
+        <div class="card">
+
+            <div class="card-header">
+
+                Recent Employees
+
+            </div>
+
+            <div class="card-body">
+
+                <ul class="list-group">
+
+                    {% for employee in recent_employees %}
+
+                        <li class="list-group-item">
+
+                            {{ employee.first_name }}
+                            {{ employee.last_name }}
+
+                            - {{ employee.department.name }}
+
+                        </li>
+
+                    {% empty %}
+
+                        <li class="list-group-item">
+
+                            No employees found
+
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card">
+
+            <div class="card-header">
+
+                Recent Leave Requests
+
+            </div>
+
+            <div class="card-body">
+
+                <ul class="list-group">
+
+                    {% for leave in recent_leaves %}
+
+                        <li class="list-group-item">
+
+                            {{ leave.employee.first_name }}
+
+                            - {{ leave.leave_type }}
+
+                            - {{ leave.status }}
+
+                        </li>
+
+                    {% empty %}
+
+                        <li class="list-group-item">
+
+                            No leave requests found
+
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-12">
+
+        <div class="card">
+
+            <div class="card-header">
+
+                Current Month Payroll
+
+            </div>
+
+            <div class="card-body">
+
+                <h3>£{{ payroll_total }}</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
