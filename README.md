@@ -18,7 +18,6 @@ A production-ready Employee & HR Management System built with Django and Django 
 - Pagination
 - Testing
 - PostgreSQL Support
-- Deployment Ready
 
 ---
 
